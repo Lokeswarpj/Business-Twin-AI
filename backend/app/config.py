@@ -35,6 +35,7 @@ class Settings(BaseSettings):
     app_port: int = 8000
     frontend_origin: str = "http://127.0.0.1:5173"
     cors_origins: str = "http://127.0.0.1:5173,http://localhost:5173"
+    cors_origin_regex: str = ""
     database_url: str = (
         f"sqlite:///{(BACKEND_DIR / 'data' / 'generated' / 'business_twin.db').as_posix()}"
     )
@@ -51,7 +52,6 @@ class Settings(BaseSettings):
 
     model_artifact_path: str = str(BACKEND_DIR / "artifacts" / "models" / "demand_model_v1.joblib")
     model_metrics_path: str = str(BACKEND_DIR / "artifacts" / "metrics" / "evaluation_v1.json")
-    frontend_dist_dir: str = str(ROOT_DIR / "frontend" / "dist")
 
     @property
     def cors_origin_list(self) -> list[str]:

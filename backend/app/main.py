@@ -9,10 +9,8 @@ from pathlib import Path
 
 os.environ.setdefault("LOKY_MAX_CPU_COUNT", "4")
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
-from fastapi.staticfiles import StaticFiles
 
 from app.api import (
     assistant,
@@ -53,6 +51,7 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origin_list,
+    allow_origin_regex=settings.cors_origin_regex or None,
     allow_credentials=True,
     allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["Content-Type", "X-CSRF-Token"],
@@ -92,23 +91,3 @@ def health_check() -> dict[str, object]:
         "demo_mode": settings.allow_demo_mode,
         "external_ai_calls": False,
     }
-
-
-_DIST_DIR = Path(settings.frontend_dist_dir)
-_INDEX_HTML = _DIST_DIR / "index.html"
-if _INDEX_HTML.is_file():
-    _DIST_ROOT = _DIST_DIR.resolve()
-    _ASSETS_DIR = _DIST_DIR / "assets"
-    if _ASSETS_DIR.is_dir():
-        app.mount("/assets", StaticFiles(directory=str(_ASSETS_DIR)), name="frontend-assets")
-
-    @app.get("/{full_path:path}", include_in_schema=False)
-    def serve_frontend_spa(full_path: str) -> FileResponse:
-        """Serve built React SPA files while keeping unmatched /api/* routes returning 404."""
-        if full_path == "api" or full_path.startswith("api/"):
-            raise HTTPException(status_code=404, detail="API endpoint not found.")
-        if full_path:
-            candidate = (_DIST_DIR / full_path).resolve()
-            if candidate.is_relative_to(_DIST_ROOT) and candidate.is_file():
-                return FileResponse(candidate)
-        return FileResponse(_INDEX_HTML)

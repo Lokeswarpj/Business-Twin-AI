@@ -9,7 +9,7 @@ import {
   YAxis,
 } from 'recharts';
 import { Download, Printer } from 'lucide-react';
-import { apiFetch } from '../api/client';
+import { apiFetch, apiUrl } from '../api/client';
 import { ConsentGateCard } from '../components/ConsentGateCard';
 import { useApp } from '../context/AppContext';
 import { formatINR, formatPct } from '../utils/format';
@@ -138,7 +138,7 @@ export function ReportsPage() {
                 </div>
                 <div className="flex gap-2">
                   <a
-                    href={`/api/merchants/${activeMerchantId}/reports/${sc.id}?format=pdf`}
+                    href={apiUrl(`/api/merchants/${activeMerchantId}/reports/${sc.id}?format=pdf`)}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 rounded-full bg-slate-900 px-3.5 py-1.5 font-semibold text-white hover:bg-slate-800 transition-colors"
@@ -146,7 +146,7 @@ export function ReportsPage() {
                     <Download className="h-3.5 w-3.5" /> PDF
                   </a>
                   <a
-                    href={`/api/merchants/${activeMerchantId}/reports/${sc.id}?format=csv`}
+                    href={apiUrl(`/api/merchants/${activeMerchantId}/reports/${sc.id}?format=csv`)}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 font-semibold text-slate-800 hover:bg-slate-50 transition-colors"

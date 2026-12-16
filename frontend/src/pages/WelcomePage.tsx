@@ -11,7 +11,7 @@ import {
   ShieldCheck,
   TrendingUp,
 } from 'lucide-react';
-import { apiFetch } from '../api/client';
+import { apiFetch, apiUrl } from '../api/client';
 import { useApp } from '../context/AppContext';
 import { formatINR } from '../utils/format';
 
@@ -50,6 +50,11 @@ export function WelcomePage() {
   const [newFixedCost, setNewFixedCost] = useState(20000);
   const [newOpeningCash, setNewOpeningCash] = useState(60000);
   const [createMsg, setCreateMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (import.meta.env.MODE === 'test') return;
+    fetch(apiUrl('/api/health')).catch(() => {});
+  }, []);
 
   useEffect(() => {
     if (!user || !activeMerchantId) {

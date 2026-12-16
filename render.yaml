@@ -1,11 +1,15 @@
 services:
   - type: web
-    name: paytm-business-twin-ai
-    runtime: docker
+    name: paytm-business-twin-ai-api
+    runtime: python
     plan: free
-    dockerfilePath: ./Dockerfile
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt && python -m app.migrate && python -m app.data.seed --reset && python -m app.ml.train
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /api/health
     envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
       - key: APP_ENV
         value: production
       - key: APP_HOST
@@ -13,8 +17,10 @@ services:
       - key: COOKIE_SECURE
         value: "true"
       - key: COOKIE_SAMESITE
-        value: lax
+        value: none
       - key: ALLOW_HOSTED_DEMO_RESET
         value: "true"
-      - key: FRONTEND_DIST_DIR
-        value: /app/frontend/dist
+      - key: CORS_ORIGINS
+        value: http://127.0.0.1:5173,http://localhost:5173
+      - key: CORS_ORIGIN_REGEX
+        value: ^https://([a-z0-9-]+\.vercel\.app|[a-z0-9-]+\.hf\.space)$

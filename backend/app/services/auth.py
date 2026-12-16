@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import hashlib
+import re
 import secrets
 import time
 import uuid
 from collections import defaultdict, deque
 from datetime import datetime, timedelta, timezone
+from urllib.parse import urlsplit
 
 from argon2 import PasswordHasher
 from argon2.exceptions import VerifyMismatchError
@@ -129,15 +131,21 @@ def _validate_origin_header(request: Request) -> None:
 
     origin = request.headers.get("origin")
     referer = request.headers.get("referer")
+    regex = settings.cors_origin_regex.strip()
     if origin:
-        if origin.rstrip("/") not in allowed:
+        clean_origin = origin.rstrip("/")
+        regex_ok = bool(regex and re.fullmatch(regex, clean_origin))
+        if clean_origin not in allowed and not regex_ok:
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,
                 detail="Origin check failed for state-changing request.",
             )
     elif referer:
+        parsed_ref = urlsplit(referer)
+        ref_origin = f"{parsed_ref.scheme}://{parsed_ref.netloc}" if parsed_ref.scheme else ""
         matched = any(referer.startswith(a + "/") or referer == a for a in allowed)
-        if not matched:
+        regex_ok = bool(regex and ref_origin and re.fullmatch(regex, ref_origin))
+        if not matched and not regex_ok:
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,
                 detail="Referer check failed for state-changing request.",

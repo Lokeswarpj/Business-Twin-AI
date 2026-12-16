@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Download, FileUp, RotateCcw, Shield, Trash2 } from 'lucide-react';
-import { apiFetch } from '../api/client';
+import { apiFetch, apiUrl } from '../api/client';
 import { useApp } from '../context/AppContext';
 
 interface ConsentItem {
@@ -376,13 +376,13 @@ export function PrivacySettingsPage() {
                 <span>Synthetic CSV Import Wizard</span>
               </div>
               <div className="flex gap-2 text-[11px]">
-                <a href="/api/templates/sales" className="text-sky-700 underline">
+                <a href={apiUrl('/api/templates/sales')} className="text-sky-700 underline">
                   sales.csv
                 </a>
-                <a href="/api/templates/expenses" className="text-sky-700 underline">
+                <a href={apiUrl('/api/templates/expenses')} className="text-sky-700 underline">
                   expenses.csv
                 </a>
-                <a href="/api/templates/inventory" className="text-sky-700 underline">
+                <a href={apiUrl('/api/templates/inventory')} className="text-sky-700 underline">
                   inventory.csv
                 </a>
               </div>
