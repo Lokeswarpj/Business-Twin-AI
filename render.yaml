@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: paytm-business-twin-ai
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_HOST
+        value: 0.0.0.0
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAMESITE
+        value: lax
+      - key: ALLOW_HOSTED_DEMO_RESET
+        value: "true"
+      - key: FRONTEND_DIST_DIR
+        value: /app/frontend/dist

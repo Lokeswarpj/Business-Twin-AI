@@ -15,7 +15,7 @@ from fastapi import APIRouter, Depends, File, Form, HTTPException, Response, Upl
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.config import ROOT_DIR
+from app.config import BACKEND_DIR
 from app.db import get_db
 from app.finance.accounting import recompute_merchant_snapshots
 from app.models import (
@@ -92,7 +92,7 @@ def download_csv_template(kind: str) -> Response:
     """Download synthetic CSV template (sales, expenses, or inventory)."""
     if kind not in REQUIRED_HEADERS:
         raise HTTPException(status_code=404, detail="Unknown template kind.")
-    path = ROOT_DIR / "data" / "sample" / f"{kind}_template.csv"
+    path = BACKEND_DIR / "data" / "sample" / f"{kind}_template.csv"
     if not path.is_file():
         raise HTTPException(status_code=404, detail="Sample template file missing.")
     return Response(

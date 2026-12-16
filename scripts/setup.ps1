@@ -3,9 +3,13 @@ $RepoRoot = Split-Path -Parent $PSScriptRoot
 Set-Location $RepoRoot
 
 Write-Host "==> Business Twin AI: Local Windows Setup"
-if (-not (Test-Path ".env")) {
-    Copy-Item ".env.example" ".env"
-    Write-Host "Created .env from .env.example"
+if (-not (Test-Path "backend\.env")) {
+    Copy-Item "backend\.env.example" "backend\.env"
+    Write-Host "Created backend\.env from backend\.env.example"
+}
+if (-not (Test-Path "frontend\.env") -and (Test-Path "frontend\.env.example")) {
+    Copy-Item "frontend\.env.example" "frontend\.env"
+    Write-Host "Created frontend\.env from frontend\.env.example"
 }
 
 if (-not (Test-Path ".venv\Scripts\python.exe")) {

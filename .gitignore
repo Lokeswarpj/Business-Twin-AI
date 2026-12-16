@@ -10,7 +10,11 @@ __pycache__/
 # Environment & Secrets
 .env
 .env.*
+backend/.env
+frontend/.env
 !.env.example
+!backend/.env.example
+!frontend/.env.example
 *.key
 
 # Node / Frontend
@@ -30,10 +34,11 @@ logs/
 *.log
 data/generated/
 data/uploads/
-artifacts/models/*.joblib
-artifacts/metrics/*.json
-artifacts/screenshots/*.png
+backend/data/generated/
+backend/data/uploads/
+artifacts/
 backend/artifacts/
+frontend/artifacts/
 *.joblib
 
 # OS / IDE

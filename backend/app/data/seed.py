@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 
 from sqlalchemy import delete, select
 
-from app.config import ROOT_DIR, get_settings
+from app.config import BACKEND_DIR, get_settings
 from app.data.generator import generate_synthetic_dataset
 from app.db import SessionLocal
 from app.migrate import apply_migrations
@@ -106,8 +106,8 @@ CONSENT_NOTICES = [
 
 
 def write_sample_csv_templates() -> None:
-    """Create clean synthetic CSV templates and data dictionary in data/sample/."""
-    sample_dir = ROOT_DIR / "data" / "sample"
+    """Create clean synthetic CSV templates and data dictionary in backend/data/sample/."""
+    sample_dir = BACKEND_DIR / "data" / "sample"
     sample_dir.mkdir(parents=True, exist_ok=True)
 
     (sample_dir / "sales_template.csv").write_text(

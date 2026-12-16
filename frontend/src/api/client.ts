@@ -21,6 +21,7 @@ export class ApiError extends Error {
 }
 
 let csrfTokenStore: string | null = null;
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
 
 export function setCsrfToken(token: string | null): void {
   csrfTokenStore = token;
@@ -50,7 +51,7 @@ export async function apiFetch<T>(
     headers.set('Content-Type', 'application/json');
   }
 
-  const res = await fetch(path, {
+  const res = await fetch(`${API_BASE}${path}`, {
     ...options,
     headers,
     credentials: 'include',

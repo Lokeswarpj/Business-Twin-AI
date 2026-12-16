@@ -87,12 +87,13 @@ def create_session(db: Session, user: User, response: Response) -> tuple[UserSes
     db.add(sess)
     db.commit()
 
+    is_secure = settings.cookie_secure or settings.cookie_samesite == "none"
     response.set_cookie(
         key=SESSION_COOKIE_NAME,
         value=raw_token,
         httponly=True,
-        samesite="lax",
-        secure=settings.cookie_secure,
+        samesite=settings.cookie_samesite,
+        secure=is_secure,
         max_age=settings.session_ttl_hours * 3600,
         path="/",
     )
@@ -101,17 +102,30 @@ def create_session(db: Session, user: User, response: Response) -> tuple[UserSes
 
 def invalidate_session(db: Session, session_obj: UserSession, response: Response) -> None:
     """Revoke session in DB and expire session cookie."""
+    settings = get_settings()
     session_obj.revoked_at = datetime.now(timezone.utc).isoformat()
     db.commit()
-    response.delete_cookie(key=SESSION_COOKIE_NAME, path="/")
+    response.delete_cookie(
+        key=SESSION_COOKIE_NAME,
+        path="/",
+        samesite=settings.cookie_samesite,
+        secure=settings.cookie_secure or settings.cookie_samesite == "none",
+    )
 
 
 def _validate_origin_header(request: Request) -> None:
-    """Verify Origin or Referer against allowed local origins for state-changing requests."""
+    """Verify Origin or Referer against allowed origins (including single-origin HTTPS host)."""
     settings = get_settings()
     allowed = set(settings.cors_origin_list)
     allowed.add(f"http://{settings.app_host}:{settings.app_port}")
     allowed.add(f"http://localhost:{settings.app_port}")
+
+    host_hdr = request.headers.get("x-forwarded-host") or request.headers.get("host")
+    proto_hdr = request.headers.get("x-forwarded-proto") or request.url.scheme
+    if host_hdr:
+        clean_host = host_hdr.split(",")[0].strip()
+        clean_proto = proto_hdr.split(",")[0].strip()
+        allowed.add(f"{clean_proto}://{clean_host}")
 
     origin = request.headers.get("origin")
     referer = request.headers.get("referer")

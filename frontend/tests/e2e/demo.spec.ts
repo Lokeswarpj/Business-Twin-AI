@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
@@ -5,8 +6,15 @@ import { expect, test } from '@playwright/test';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..', '..', '..');
-const SCREENSHOT_DIR = path.join(ROOT_DIR, 'artifacts', 'screenshots');
-const SAMPLE_EXPENSES_CSV = path.join(ROOT_DIR, 'data', 'sample', 'expenses_template.csv');
+const SCREENSHOT_DIR = path.join(ROOT_DIR, 'frontend', 'artifacts', 'screenshots');
+const SAMPLE_EXPENSES_CSV = path.join(
+  ROOT_DIR,
+  'backend',
+  'data',
+  'sample',
+  'expenses_template.csv'
+);
+fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
 
 test('complete judge & privacy-by-design end-to-end flow', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });

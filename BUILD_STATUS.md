@@ -1,6 +1,6 @@
 # BUILD_STATUS.md — Paytm Business Twin AI (Team Melonwave)
 
-**Last Updated:** 2026-12-16 (Modern Indian FinTech Precision + Instrument Serif UI)  
+**Last Updated:** 2026-12-16 (Segregated `backend/` + `frontend/` Layout & Single-Origin Docker Deployment)  
 **Workspace:** `c:\Users\lokes\OneDrive\Desktop\paytm`  
 **Specs:** `c:\Users\lokes\OneDrive\Desktop\Business-Twin-AI\Business_Twin_AI_Final_Antigravity_Prompt.md` & `references/`
 
@@ -16,11 +16,11 @@
 ## Verified Test, Lint & Build Evidence (Observed Outputs)
 | Check | Command | Result |
 |---|---|---|
-| Backend Tests *(prior backend phase, unchanged in UI pass)* | `.\.venv\Scripts\python.exe -m pytest backend\tests -v` | **18 passed** in 130.90s (`test_api_security.py`, `test_finance.py`, `test_ml.py`, `test_simulation.py`) |
-| Backend Lint *(prior backend phase, unchanged in UI pass)* | `.\.venv\Scripts\python.exe -m ruff check backend` | **All checks passed!** (0 errors) |
-| Frontend Unit Tests *(after final UI edit)* | `Set-Location frontend; npm.cmd run test` | **4 passed** (`src/App.test.tsx`, 1 test file) |
-| Frontend Typecheck & Build *(after final UI edit)* | `Set-Location frontend; npm.cmd run build` | `tsc -b && vite build` succeeded (`dist/assets/index-BYyeLcQn.js` 852.02 kB, `dist/assets/index-DhZaJEHU.css` 30.23 kB, built in 12.40s) |
-| Playwright E2E *(after final UI edit)* | `Set-Location frontend; npx.cmd playwright test` | **1 passed** (`30.5s`, test runtime `19.2s`, 12-screenshot flow + consent enforce/revoke + CSV import + EN/KN assistant + 375px mobile overflow check) |
+| Backend Tests *(after folder segregation)* | `.\.venv\Scripts\python.exe -m pytest backend\tests -v` | **18 passed** in 196.08s (`test_api_security.py`, `test_finance.py`, `test_ml.py`, `test_simulation.py`) |
+| Backend Lint *(after folder segregation)* | `.\.venv\Scripts\python.exe -m ruff check backend` | **All checks passed!** (0 errors) |
+| Frontend Unit Tests *(after final edit)* | `Set-Location frontend; npm.cmd run test` | **4 passed** (`src/App.test.tsx`, 1 test file) |
+| Frontend Typecheck & Build *(after final edit)* | `Set-Location frontend; npm.cmd run build` | `tsc -b && vite build` succeeded (`dist/assets/index-DBvVxIrl.js` 858.51 kB, `dist/assets/index-DwT5TEmM.css` 33.27 kB, built in 14.78s) |
+| Playwright E2E *(after final edit)* | `Set-Location frontend; npx.cmd playwright test` | **1 passed** (`3.5m`, test runtime `2.2m`, 12-screenshot flow + consent enforce/revoke + CSV import + EN/KN assistant + 375px mobile overflow check) |
 | Live Health Probe | `GET http://127.0.0.1:8000/api/health` | `200 OK`, `db_ready: true`, `model_ready: true`, `model_version: "hgb-demand-v1.0"`, `external_ai_calls: false` |
 | Demo Reset *(after final UI edit)* | `.\scripts\reset-demo.ps1` | Exited 0 (`merchants: 60, products: 300, daily_sales: 290005, snapshots: 24000`, all optional scopes OFF) |
 
@@ -34,7 +34,7 @@
   - Seasonal-Naive Baseline: MAE ₹4,062.99 | WAPE 34.39%
   - *Honest category note:* On recursive 30-day kirana (`n=600`), ML WAPE (47.45%) trails Seasonal-Naive (39.80%) around Diwali demand spikes; restaurant (24.41% vs 29.97%) and clothing (26.74% vs 33.88%) ML wins strongly.
 
-## Captured Playwright Screenshots (`artifacts/screenshots/`)
+## Captured Playwright Screenshots (`frontend/artifacts/screenshots/`)
 - `00-landing-page.png` — Pre-login Landing Page (100% above-the-fold split hero, Live Credit Simulation Preview, 3 demo store cards)
 - `01-consent-blocked.png` — Dashboard blocked (`403 CONSENT_REQUIRED`) before consent
 - `02-privacy-centre.png` — Privacy Centre with granular scopes & EN/HI/KN DPDP notice
