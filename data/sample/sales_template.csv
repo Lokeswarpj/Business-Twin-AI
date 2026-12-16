@@ -1,0 +1,4 @@
+sale_date,sku_code,channel,units_sold,unit_price_inr,unit_cost_inr,stockout_units,is_closed_day
+2026-12-16,KIR-RICE25,upi,3,1350.00,1120.00,0,0
+2026-12-16,KIR-OIL1L,cash,9,145.00,122.00,0,0
+2026-12-16,KIR-DAL1K,upi,7,168.00,136.00,1,0

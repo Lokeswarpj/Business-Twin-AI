@@ -1,0 +1,3 @@
+expense_date,category,amount_inr,is_fixed,is_capex,note
+2026-12-16,supplies,850.00,0,0,Packaging bags and delivery cartage
+2026-12-16,maintenance,1200.00,0,0,Weighing scale calibration

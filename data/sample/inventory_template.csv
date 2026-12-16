@@ -1,0 +1,3 @@
+event_date,sku_code,event_type,quantity_delta,unit_cost_inr,note
+2026-12-16,KIR-RICE25,restock,15,1120.00,Wholesale market restock
+2026-12-16,KIR-OIL1L,restock,30,122.00,Distributor delivery
